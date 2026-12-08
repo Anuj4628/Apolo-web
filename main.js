@@ -984,8 +984,163 @@
     });
   }
 
+  /**
+   * Custom Animated Cursor
+   * Smooth trailing circular halo in Apollo Forge orange palette (desktop fine pointers only)
+   */
+  function initCustomCursor() {
+    if (typeof window === 'undefined' || !document.body) return;
+
+    const finePointerMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!finePointerMQ.matches || reducedMotionMQ.matches) return;
+    if (document.getElementById('apolloCustomCursor')) return;
+
+    const cursor = document.createElement('div');
+    cursor.id = 'apolloCustomCursor';
+    cursor.className = 'apollo-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+
+    const ring = document.createElement('div');
+    ring.className = 'apollo-cursor-ring';
+    cursor.appendChild(ring);
+    document.body.appendChild(cursor);
+
+    const interactiveSelector =
+      'a, button, [role="button"], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], select, label[for], summary, .float-btn, .slide-pill, .arrow-btn, .product-card, .why-flip-card, .vas-flip-card, .industry-flip-card, .cert-card, .cert-preview-frame, .contact-card';
+    const textInputSelector =
+      'input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let hasMoved = false;
+    let isVisible = false;
+    let rafId = null;
+    const EASE = 0.18;
+
+    function renderLoop() {
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+
+      if (Math.abs(dx) < 0.08 && Math.abs(dy) < 0.08) {
+        currentX = targetX;
+        currentY = targetY;
+        cursor.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+        rafId = null;
+        return;
+      }
+
+      currentX += dx * EASE;
+      currentY += dy * EASE;
+      cursor.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+      rafId = requestAnimationFrame(renderLoop);
+    }
+
+    function scheduleFrame() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(renderLoop);
+      }
+    }
+
+    function setVisible(visible) {
+      if (isVisible === visible) return;
+      isVisible = visible;
+      cursor.classList.toggle('is-visible', visible);
+    }
+
+    function updateHoverState(target) {
+      if (!target || typeof target.closest !== 'function') {
+        cursor.classList.remove('is-hovering', 'is-text');
+        return;
+      }
+
+      if (target.closest('iframe')) {
+        setVisible(false);
+        cursor.classList.remove('is-hovering', 'is-text');
+        return;
+      }
+
+      if (target.closest(textInputSelector)) {
+        cursor.classList.remove('is-hovering');
+        cursor.classList.add('is-text');
+        return;
+      }
+
+      cursor.classList.remove('is-text');
+      const isInteractive = Boolean(target.closest(interactiveSelector));
+      cursor.classList.toggle('is-hovering', isInteractive);
+    }
+
+    document.addEventListener(
+      'pointermove',
+      function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') {
+          setVisible(false);
+          return;
+        }
+        if (!finePointerMQ.matches || reducedMotionMQ.matches) {
+          setVisible(false);
+          return;
+        }
+
+        targetX = e.clientX;
+        targetY = e.clientY;
+
+        if (!hasMoved) {
+          hasMoved = true;
+          currentX = targetX;
+          currentY = targetY;
+          cursor.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+        }
+
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('iframe')) {
+          setVisible(false);
+        } else {
+          setVisible(true);
+        }
+
+        updateHoverState(e.target);
+        scheduleFrame();
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      'pointerdown',
+      function (e) {
+        if (e.pointerType === 'touch') {
+          setVisible(false);
+          return;
+        }
+        cursor.classList.add('is-pressed');
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      'pointerup',
+      function () {
+        cursor.classList.remove('is-pressed');
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', function () {
+      setVisible(false);
+      cursor.classList.remove('is-hovering', 'is-pressed', 'is-text');
+    });
+
+    window.addEventListener('blur', function () {
+      setVisible(false);
+      cursor.classList.remove('is-hovering', 'is-pressed', 'is-text');
+    });
+  }
+
   // Initialize Interactive Features
   function initApp() {
+    initCustomCursor();
     initStickyNavbar();
     initNavDropdowns();
     initSmartLinkNavigation();

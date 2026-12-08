@@ -866,7 +866,7 @@ import { MATERIALS_MASTER_DATA, MATERIAL_SLUG_ALIASES, getMaterialMaster } from 
             <div class="pm-hero-showcase">
               <div class="pm-hero-showcase-card">
                 <div class="pm-showcase-glow" aria-hidden="true"></div>
-                <div class="pm-showcase-media">
+                <div class="pm-showcase-media${(product.slug === 'pipes-tubes' || product.slug === 'rods-bars') ? ' pm-showcase-media--cover' : ''}">
                   <img 
                     src="${normalizeAssetUrl(product.heroImage)}" 
                     alt="Apollo ${escapeHtml(product.name)} Industrial Engineering Showcase" 

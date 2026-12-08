@@ -165,6 +165,42 @@
   box-shadow: 0 4px 12px rgba(15, 27, 42, 0.08);
 }
 
+.btn-contact-catalogue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #FFFFFF;
+  color: #D94800;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--apollo-orange, #FF5A00);
+  box-shadow: 0 3px 10px rgba(255, 90, 0, 0.12);
+  transition: all 0.22s ease;
+}
+
+.btn-contact-catalogue:hover {
+  background-color: var(--apollo-orange, #FF5A00);
+  border-color: var(--apollo-orange, #FF5A00);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 90, 0, 0.36);
+}
+
+.btn-contact-catalogue svg {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.btn-contact-catalogue:hover svg {
+  transform: translateY(2px);
+}
+
 .contact-hero-metrics {
   display: flex;
   align-items: center;
@@ -2116,7 +2152,8 @@
     align-items: stretch;
   }
   .btn-contact-primary,
-  .btn-contact-secondary {
+  .btn-contact-secondary,
+  .btn-contact-catalogue {
     width: 100%;
     justify-content: center;
   }
@@ -2127,5 +2164,549 @@
   }
   .rfq-modal-card {
     padding: 28px 18px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 2: EMPLOYEE & DEPARTMENT CONTACT DIRECTORY + OFFICE ADDRESSES
+   Apollo Forge Brand Palette: Light Steel Grey Canvas, White Rounded Cards,
+   Apollo Orange Circular Gradient Icons & Bottom Orange Hover Accent
+   ========================================================================== */
+
+.team-directory-section {
+  position: relative;
+  padding: clamp(64px, 6.2vw, 92px) 0;
+  background-color: #F1F5F9;
+  background-image:
+    radial-gradient(circle at 92% 14%, rgba(255, 90, 0, 0.055) 0%, transparent 34%),
+    radial-gradient(circle at 8% 84%, rgba(255, 90, 0, 0.045) 0%, transparent 38%);
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  overflow: hidden;
+}
+
+.team-directory-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.2vw, 36px);
+}
+
+.team-directory-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(38px, 4.2vw, 54px);
+}
+
+.team-directory-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 90, 0, 0.08);
+  border: 1px solid rgba(255, 90, 0, 0.24);
+  border-radius: 999px;
+  padding: 5px 15px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E04E00;
+  margin-bottom: 14px;
+}
+
+.team-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF5A00;
+  box-shadow: 0 0 8px rgba(255, 90, 0, 0.65);
+}
+
+.team-directory-title {
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+
+.team-directory-subtitle {
+  font-family: var(--font-body, sans-serif);
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
+  color: #64748B;
+  line-height: 1.6;
+  margin: 0 auto;
+}
+
+/* 3-Column Symmetrical Employee Grid */
+.team-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* White Rounded Corporate Contact Card */
+.team-contact-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  border-radius: 14px;
+  padding: 32px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow:
+    0 6px 24px rgba(15, 23, 42, 0.045),
+    0 1px 3px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Thin Apollo Orange Bottom Accent Indicator */
+.team-contact-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #CD3800 0%, #FF5A00 50%, #FF7A2F 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.24s ease;
+}
+
+.team-contact-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 90, 0, 0.55);
+  box-shadow:
+    0 16px 34px -8px rgba(255, 90, 0, 0.14),
+    0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.team-contact-card:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Circular Apollo Orange Gradient Icon */
+.team-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FF7426 0%, #FF5A00 52%, #D94800 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  box-shadow:
+    0 8px 20px rgba(255, 90, 0, 0.28),
+    0 2px 6px rgba(217, 72, 0, 0.2);
+  flex-shrink: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-contact-card:hover .team-icon-circle {
+  transform: translateY(-2px) scale(1.07);
+  box-shadow:
+    0 12px 24px rgba(255, 90, 0, 0.38),
+    0 3px 8px rgba(217, 72, 0, 0.22);
+}
+
+.team-card-role {
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(17.5px, 1.3vw, 19.5px);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.28;
+  letter-spacing: 0.005em;
+  margin: 0 0 6px;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.team-card-name {
+  font-family: var(--font-body, sans-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #64748B;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+.team-card-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.team-phone-link,
+.team-email-link {
+  font-family: var(--font-body, sans-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1E293B;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.team-phone-link:hover,
+.team-email-link:hover {
+  color: #E04E00;
+  background-color: rgba(255, 90, 0, 0.07);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Additional Office Contact Strip (Separate from Employees) */
+.office-direct-contact-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.office-direct-contact-card {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background: #FFFFFF;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: 14px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow:
+    0 6px 24px rgba(15, 23, 42, 0.045),
+    0 1px 3px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.office-direct-contact-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #CD3800 0%, #FF5A00 50%, #FF7A2F 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.24s ease;
+}
+
+.office-direct-contact-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 90, 0, 0.55);
+  box-shadow:
+    0 14px 30px -8px rgba(255, 90, 0, 0.14),
+    0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.office-direct-contact-card:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.office-direct-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.office-direct-left .team-icon-circle {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 0;
+}
+
+.office-direct-contact-card:hover .team-icon-circle {
+  transform: scale(1.07);
+}
+
+.office-direct-eyebrow {
+  display: block;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E04E00;
+  margin-bottom: 2px;
+}
+
+.office-direct-title {
+  font-family: var(--font-heading, sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 2px;
+  line-height: 1.25;
+}
+
+.office-direct-desc {
+  font-family: var(--font-body, sans-serif);
+  font-size: 13px;
+  color: #64748B;
+  margin: 0;
+}
+
+.office-direct-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 90, 0, 0.08);
+  border: 1px solid rgba(255, 90, 0, 0.24);
+  color: #D94800;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.22s ease;
+}
+
+.office-direct-phone-btn:hover {
+  background: linear-gradient(135deg, #FF5A00 0%, #E04E00 100%);
+  border-color: #E04E00;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(255, 90, 0, 0.28);
+}
+
+/* Office Addresses Subsection */
+.office-addresses-subsection {
+  margin-top: clamp(44px, 4.8vw, 62px);
+  padding-top: clamp(38px, 4vw, 52px);
+  border-top: 1px solid rgba(203, 213, 225, 0.78);
+}
+
+.office-addresses-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto clamp(26px, 3vw, 36px);
+}
+
+.office-addresses-title {
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 850;
+  color: #0F172A;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.office-addresses-subtitle {
+  font-family: var(--font-body, sans-serif);
+  font-size: 14.5px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.office-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.office-address-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  border-radius: 14px;
+  padding: 30px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow:
+    0 6px 24px rgba(15, 23, 42, 0.045),
+    0 1px 3px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.office-address-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #CD3800 0%, #FF5A00 50%, #FF7A2F 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.24s ease;
+}
+
+.office-address-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 90, 0, 0.55);
+  box-shadow:
+    0 16px 34px -8px rgba(255, 90, 0, 0.14),
+    0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.office-address-card:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.office-address-card:hover .team-icon-circle {
+  transform: translateY(-2px) scale(1.07);
+  box-shadow:
+    0 12px 24px rgba(255, 90, 0, 0.38),
+    0 3px 8px rgba(217, 72, 0, 0.22);
+}
+
+.office-address-badge {
+  display: inline-block;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #D94800;
+  background: rgba(255, 90, 0, 0.08);
+  border: 1px solid rgba(255, 90, 0, 0.22);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.office-address-heading {
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.office-address-text {
+  font-family: var(--font-body, sans-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.65;
+  margin: 0 auto 14px;
+  max-width: 420px;
+}
+
+.office-address-map-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #D94800;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: rgba(255, 90, 0, 0.08);
+  border: 1px solid rgba(255, 90, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.office-address-map-link:hover {
+  background: linear-gradient(135deg, #FF5A00 0%, #E04E00 100%);
+  border-color: #E04E00;
+  color: #FFFFFF;
+}
+
+/* Responsive Breakpoints: Tablet (2 cols) & Mobile (1 col) */
+@media (max-width: 1024px) {
+  .team-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .team-directory-section {
+    padding: 52px 0;
+  }
+
+  .office-address-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .office-direct-contact-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 20px;
+    gap: 16px;
+  }
+
+  .office-direct-left {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-directory-container {
+    padding: 0 18px;
+  }
+
+  .team-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .team-contact-card {
+    padding: 26px 20px 24px;
+  }
+
+  .office-address-card {
+    padding: 26px 20px 22px;
   }
 }

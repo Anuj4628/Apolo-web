@@ -5483,7 +5483,7 @@ export const CATALOG_PRODUCTS_DATA = [
     "title": "PIPES & TUBES",
     "suffix": "Pipes & Tubes",
     "eyebrow": "ASTM A312 / A335 / A790 HEAVY INDUSTRIAL TUBING",
-    "heroImage": "/assets/our product new images/pipe.png",
+    "heroImage": "/assets/images/products/pipes-tubes.jpg",
     "heroTag": "SEAMLESS & WELDED INDUSTRIAL PIPING",
     "description": "Apollo Forge & Fittings supplies seamless and welded industrial pipes and precision instrumentation tubing for refinery, petrochemical, offshore, and cryogenic fluid transfer.",
     "overview": {
@@ -5846,7 +5846,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Pipes and Tubes/stainless steel.png",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "carbon-steel",
@@ -6018,7 +6018,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Pipes and Tubes/carbon.png",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "alloy-steel",
@@ -6148,7 +6148,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Pipes and Tubes/alloy steel.png",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "duplex",
@@ -6241,7 +6241,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Pipes and Tubes/duplex.png",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "high-alloy",
@@ -6373,7 +6373,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Pipes and Tubes/high alloy.png",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "nickel",
@@ -6462,7 +6462,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Pipes and Tubes/nikle.png",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "titanium",
@@ -6552,7 +6552,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Pipes and Tubes/titanium.png",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "copper",
@@ -6643,7 +6643,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/New Product img/Pipes/copper-nickel-pipes.jpg",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       },
       {
         "slug": "aluminium",
@@ -6734,7 +6734,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/New Product img/Pipes/aluminium-pipes.jpg",
-        "fallback": "/assets/our product new images/pipe.png"
+        "fallback": "/assets/images/products/pipes-tubes.jpg"
       }
     ]
   },
@@ -8005,7 +8005,7 @@ export const CATALOG_PRODUCTS_DATA = [
     "title": "RODS & BARS",
     "suffix": "Rods & Bars",
     "eyebrow": "ASTM A276 / A479 PRECISION GROUND & PEELED",
-    "heroImage": "/assets/hero-products/rods-bars-hero.jpg",
+    "heroImage": "/assets/images/products/rods-bars.jpg",
     "heroTag": "BRIGHT DRAWN, PEELED & GROUND ROUND BARS",
     "description": "Precision centerless ground, peeled, and cold-drawn round bars, hex rods, and square stock engineered to tight diametrical tolerances (h9/h11) for automated CNC machining, pump shafts, and valve spindles.",
     "overview": {
@@ -8368,7 +8368,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Rods and BArs/stainless steel.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "carbon-steel",
@@ -8540,7 +8540,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Rods and BArs/carbon.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "alloy-steel",
@@ -8670,7 +8670,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Rods and BArs/Alloy steel.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "duplex",
@@ -8763,7 +8763,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Rods and BArs/duplex.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "high-alloy",
@@ -8895,7 +8895,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Rods and BArs/high alloys.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "nickel",
@@ -8984,7 +8984,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Rods and BArs/Nikle.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "titanium",
@@ -9074,7 +9074,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/Product Images/Rods and BArs/titainium.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "copper",
@@ -9165,7 +9165,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/New Product img/Bars/copper-nickel-bars.jpg",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       },
       {
         "slug": "aluminium",
@@ -9256,7 +9256,7 @@ export const CATALOG_PRODUCTS_DATA = [
           }
         ],
         "image": "/assets/New Product img/Bars/bars-showcase.png",
-        "fallback": "/assets/our product new images/bars.png"
+        "fallback": "/assets/images/products/rods-bars.jpg"
       }
     ]
   },
