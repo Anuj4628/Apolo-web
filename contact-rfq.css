@@ -2392,7 +2392,7 @@
 .office-direct-contact-card {
   position: relative;
   width: 100%;
-  max-width: 580px;
+  max-width: 780px;
   background: #FFFFFF;
   border: 1px solid rgba(203, 213, 225, 0.8);
   border-radius: 14px;
@@ -2481,6 +2481,15 @@
   font-size: 13px;
   color: #64748B;
   margin: 0;
+}
+
+.office-direct-phones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .office-direct-phone-btn {
@@ -2689,6 +2698,11 @@
   .office-direct-left {
     flex-direction: column;
     gap: 12px;
+  }
+
+  .office-direct-phones {
+    justify-content: center;
+    width: 100%;
   }
 }
 
