@@ -12,14 +12,14 @@ const cssContent = fs.readFileSync(path.join('dist/assets', mainCss), 'utf8');
 
 const errors = [];
 
-const hashedLogo = distAssets.find(f => /^apollo-forge-and-fittings-logo-.*\.jpg$/.test(f));
+const hashedLogo = distAssets.find(f => /^apollo-forge-and-fitting-logo-.*\.jpg$/.test(f));
 
 for (const dir of ['.', 'dist']) {
   for (const f of files) {
     const p = `${dir}/${f}`;
     const c = fs.readFileSync(p, 'utf8');
     const logoRegex = dir === '.'
-      ? /\/logo\/apollo-forge-and-fittings-logo\.jpg/g
+      ? /\/logo\/apollo-forge-and-fitting-logo\.jpg/g
       : new RegExp(`/assets/${hashedLogo}`, 'g');
     const newLogoMatches = c.match(logoRegex) || [];
     const oldLogoMatches = c.match(/Apollo Forge (&|&amp;) Fitting Logo\.png/g) || [];
@@ -31,8 +31,8 @@ for (const dir of ['.', 'dist']) {
   }
 }
 
-const distLogoPath = 'dist/logo/apollo-forge-and-fittings-logo.jpg';
-const logoCopied = fs.existsSync(distLogoPath) && fs.statSync(distLogoPath).size === 50197;
+const distLogoPath = 'dist/logo/apollo-forge-and-fitting-logo.jpg';
+const logoCopied = fs.existsSync(distLogoPath) && fs.statSync(distLogoPath).size === fs.statSync('logo/apollo-forge-and-fitting-logo.jpg').size;
 const cssHasNewRatio = cssContent.includes('1024/342') || cssContent.includes('1024 / 342');
 const cssHasOldRatio = cssContent.includes('1024/416') || cssContent.includes('1024 / 416');
 

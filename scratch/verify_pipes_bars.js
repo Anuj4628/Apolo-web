@@ -28,9 +28,9 @@ for (const ref of oldRefs) {
 }
 
 const pipesCopied = fs.existsSync('dist/assets/images/products/pipes-tubes.jpg') &&
-  fs.statSync('dist/assets/images/products/pipes-tubes.jpg').size === 476131;
+  fs.statSync('dist/assets/images/products/pipes-tubes.jpg').size === 398891;
 const barsCopied = fs.existsSync('dist/assets/images/products/rods-bars.jpg') &&
-  fs.statSync('dist/assets/images/products/rods-bars.jpg').size === 530252;
+  fs.statSync('dist/assets/images/products/rods-bars.jpg').size === 518130;
 
 const checks = {
   foundOld,

@@ -15,13 +15,12 @@ function getJpgDims(file) {
   return { size: buf.length };
 }
 
-const firstSrc = 'C:/Users/anujm/.gemini/antigravity/brain/e8b43bac-630f-4722-b2d4-12befa86d873/.user_uploaded/media_1796715362773_94c16a95.jpg';
-const secondSrc = 'C:/Users/anujm/.gemini/antigravity/brain/e8b43bac-630f-4722-b2d4-12befa86d873/.user_uploaded/media_1796715430792_348ad28c.jpg';
+const pipesSrc = 'C:/Users/anujm/.gemini/antigravity/brain/e8b43bac-630f-4722-b2d4-12befa86d873/.user_uploaded/media_1796729076977_d8585fc0.jpg';
+const barsSrc = 'C:/Users/anujm/.gemini/antigravity/brain/e8b43bac-630f-4722-b2d4-12befa86d873/.user_uploaded/media_1796729084729_6f2e42d1.jpg';
 
-console.log('1st (Rods & Bars):', getJpgDims(firstSrc));
-console.log('2nd (Pipes & Tubes):', getJpgDims(secondSrc));
+console.log('New Pipes:', getJpgDims(pipesSrc));
+console.log('New Bars:', getJpgDims(barsSrc));
 
-fs.copyFileSync(firstSrc, 'assets/images/products/rods-bars.jpg');
-fs.copyFileSync(secondSrc, 'assets/images/products/pipes-tubes.jpg');
-
-console.log('Copied both files to assets/images/products/');
+fs.copyFileSync(pipesSrc, 'assets/images/products/pipes-tubes.jpg');
+fs.copyFileSync(barsSrc, 'assets/images/products/rods-bars.jpg');
+console.log('Copied both product images cleanly.');
