@@ -160,7 +160,7 @@ object {
   display: flex;
   align-items: center;
   list-style: none;
-  gap: clamp(18px, 2.2vw, 34px);
+  gap: clamp(14px, 1.85vw, 28px);
   white-space: nowrap;
 }
 
@@ -403,10 +403,20 @@ object {
 /* ==========================================================================
    Certificate Navigation Dropdown (Custom, Compact & Premium)
    ========================================================================== */
-.certificate-dropdown {
+.certificate-dropdown,
+.dimensions-dropdown {
   width: 350px;
   max-width: calc(100vw - 32px);
   padding: 0;
+}
+
+.cert-dropdown-item.is-current-dim {
+  background-color: #FFF4ED;
+  border-color: rgba(255, 90, 0, 0.25);
+}
+
+.cert-dropdown-item.is-current-dim .cert-dropdown-title {
+  color: var(--apollo-orange);
 }
 
 .cert-dropdown-list {

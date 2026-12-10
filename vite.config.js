@@ -72,6 +72,15 @@ export default defineConfig({
           } else if (req.url && (req.url === '/about' || req.url === '/about/' || req.url.startsWith('/about?'))) {
             const queryIndex = req.url.indexOf('?');
             req.url = '/about.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
+          } else if (
+            req.url &&
+            (req.url === '/dimensions' ||
+              req.url === '/dimensions/' ||
+              req.url.startsWith('/dimensions?') ||
+              (req.url.startsWith('/dimensions/') && !/\.\w+$/.test(req.url.split('?')[0])))
+          ) {
+            const queryIndex = req.url.indexOf('?');
+            req.url = '/dimensions.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
           }
           next();
         });
@@ -113,6 +122,15 @@ export default defineConfig({
           } else if (req.url && (req.url === '/about' || req.url === '/about/' || req.url.startsWith('/about?'))) {
             const queryIndex = req.url.indexOf('?');
             req.url = '/about.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
+          } else if (
+            req.url &&
+            (req.url === '/dimensions' ||
+              req.url === '/dimensions/' ||
+              req.url.startsWith('/dimensions?') ||
+              (req.url.startsWith('/dimensions/') && !/\.\w+$/.test(req.url.split('?')[0])))
+          ) {
+            const queryIndex = req.url.indexOf('?');
+            req.url = '/dimensions.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
           }
           next();
         });
@@ -129,6 +147,7 @@ export default defineConfig({
         contact: resolve(__dirname, 'contact.html'),
         getQuote: resolve(__dirname, 'get-quote.html'),
         certificate: resolve(__dirname, 'certificate.html'),
+        dimensions: resolve(__dirname, 'dimensions.html'),
       },
     },
   },

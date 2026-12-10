@@ -617,6 +617,14 @@
       mobileToggleId: 'mobileCertToggle',
       mobileMenuId: 'mobileCertMenu'
     });
+
+    setupMegaDropdown({
+      navItemId: 'navDimensionsItem',
+      triggerId: 'dimensionsNavTrigger',
+      dropdownId: 'dimensionsDropdown',
+      mobileToggleId: 'mobileDimensionsToggle',
+      mobileMenuId: 'mobileDimensionsMenu'
+    });
   }
 
   /**
