@@ -983,6 +983,17 @@
           } else {
             window.location.href = 'materials.html';
           }
+        } else if (href === '/about' || href === '/about/' || href.startsWith('/about')) {
+          e.preventDefault();
+          window.location.href = 'about.html';
+        } else if (href.startsWith('/dimensions')) {
+          e.preventDefault();
+          const segs = href.split('/').filter(Boolean);
+          if (segs.length > 1) {
+            window.location.href = 'dimensions.html?category=' + encodeURIComponent(segs[1]);
+          } else {
+            window.location.href = 'dimensions.html';
+          }
         } else if (href.startsWith('/products/')) {
           e.preventDefault();
           const slug = href.replace('/products/', '');

@@ -1,0 +1,70 @@
+# ==============================================================================
+# APOLLO FORGE & FITTING — APACHE / cPANEL PRODUCTION ROUTING & ASSET CONFIG
+# Hybrid Multi-Page + Client-Side Dynamic Router (Vite Build)
+# ==============================================================================
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType text/javascript js mjs
+  AddType text/css css
+  AddType image/webp webp
+  AddType image/svg+xml svg svgz
+  AddType application/pdf pdf
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Strip trailing slash on non-directory extensionless URLs (e.g. /about/ -> /about)
+  #    Prevents relative asset/href resolution drift at nested path depths
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # 2. Safeguard asset & logo resolution when requested under nested virtual route prefixes
+  RewriteRule ^(?:products?|materials?|dimensions?)/assets/(.*)$ /assets/$1 [L,NC]
+  RewriteRule ^(?:products?|materials?|dimensions?)/logo/(.*)$ /logo/$1 [L,NC]
+
+  # 3. Serve any existing physical file or directory directly (HTML, JS, CSS, images, PDFs)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 4. Exact extensionless routes -> static HTML entry points (HTTP 200 internal rewrite)
+  RewriteRule ^about/?$ about.html [L,NC]
+  RewriteRule ^contact/?$ contact.html [L,NC]
+  RewriteRule ^certificates?/?$ certificate.html [L,NC]
+  RewriteRule ^(?:get-quote|rfq)/?$ get-quote.html [L,NC]
+
+  # 5. Dynamic catalog, metallurgy & dimension routes -> dedicated HTML shells (HTTP 200 internal rewrite)
+  #    Exclude static file extensions so missing images/scripts still trigger true HTTP 404
+  RewriteCond %{REQUEST_URI} !\.(?:css|js|mjs|map|png|jpe?g|webp|gif|svg|ico|pdf|woff2?|ttf|eot|json|xml|txt)$ [NC]
+  RewriteRule ^products?(?:/.*)?$ product-materials.html [L,NC]
+
+  RewriteCond %{REQUEST_URI} !\.(?:css|js|mjs|map|png|jpe?g|webp|gif|svg|ico|pdf|woff2?|ttf|eot|json|xml|txt)$ [NC]
+  RewriteRule ^materials?(?:/.*)?$ product-materials.html [L,NC]
+
+  RewriteCond %{REQUEST_URI} !\.(?:css|js|mjs|map|png|jpe?g|webp|gif|svg|ico|pdf|woff2?|ttf|eot|json|xml|txt)$ [NC]
+  RewriteRule ^dimensions?(?:/.*)?$ dimensions.html [L,NC]
+
+  # 6. Any unmatched path falls through naturally to Apache ErrorDocument 404 (/404.html with HTTP 404)
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>

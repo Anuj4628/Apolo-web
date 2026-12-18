@@ -145,7 +145,7 @@ import { MATERIALS_MASTER_DATA, MATERIAL_SLUG_ALIASES, getMaterialMaster } from 
       metaDesc.setAttribute('content', description);
     }
 
-    const origin = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://apolloforge.com';
+    const origin = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://apolloforge.in';
     const fullCanonical = origin + (canonicalUrl || '');
 
     if (canonicalUrl) {

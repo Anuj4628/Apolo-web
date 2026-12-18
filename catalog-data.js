@@ -996,7 +996,7 @@ export const CATALOG_PRODUCTS_DATA = [
               "NACE MR0175",
               "AMS 5666"
             ],
-            "image": "/assets/Product Images/Flanges/hastelloy.png"
+            "image": "/assets/Product Images/Flanges/hastelloy.jpg"
           },
           {
             "slug": "hastelloy-c276",
@@ -1035,7 +1035,7 @@ export const CATALOG_PRODUCTS_DATA = [
               "ASTM B564",
               "NACE MR0175 / ISO 15156"
             ],
-            "image": "/assets/Product Images/Flanges/hastelloy.png"
+            "image": "/assets/Product Images/Flanges/hastelloy.jpg"
           },
           {
             "slug": "monel-400",
@@ -1075,10 +1075,10 @@ export const CATALOG_PRODUCTS_DATA = [
               "NACE MR0175",
               "MSS-SP-25"
             ],
-            "image": "/assets/Product Images/Flanges/hastelloy.png"
+            "image": "/assets/Product Images/Flanges/hastelloy.jpg"
           }
         ],
-        "image": "/assets/Product Images/Flanges/hastelloy.png",
+        "image": "/assets/Product Images/Flanges/hastelloy.jpg",
         "fallback": "/assets/Product Images/Flanges/high alloy.jpeg"
       },
       {

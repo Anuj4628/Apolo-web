@@ -8,10 +8,24 @@ function copyAssetsPlugin() {
     closeBundle() {
       const srcDir = resolve(__dirname, 'assets');
       const destDir = resolve(__dirname, 'dist', 'assets');
+      const excludedRefNames = new Set([
+        'dimension pdf',
+        'Dimension SS',
+        'dimension diagram',
+        'dimension_module_audit_and_apollo_blueprint.md',
+      ]);
       if (fs.existsSync(srcDir)) {
         try {
-          fs.cpSync(srcDir, destDir, { recursive: true });
-          console.log('✓ Successfully copied all assets to dist/assets');
+          fs.cpSync(srcDir, destDir, {
+            recursive: true,
+            filter: (sourcePath) => {
+              const rel = sourcePath.slice(srcDir.length).replace(/^[\\/]+/, '');
+              if (!rel) return true;
+              const topSeg = rel.split(/[\\/]/)[0];
+              return !excludedRefNames.has(topSeg);
+            },
+          });
+          console.log('✓ Successfully copied all production assets to dist/assets');
         } catch (err) {
           console.error('Failed to copy assets:', err);
         }
@@ -37,100 +51,70 @@ export default defineConfig({
       name: 'products-rewrite',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
+          const rawUrl = req.url || '';
+          const cleanPath = rawUrl.split('?')[0].replace(/\/+$/, '') || '/';
+          const queryIndex = rawUrl.indexOf('?');
+          const qs = queryIndex !== -1 ? rawUrl.slice(queryIndex) : '';
+
           if (
-            req.url &&
-            (req.url.startsWith('/products/') ||
-              req.url === '/products' ||
-              req.url.startsWith('/materials/') ||
-              req.url === '/materials')
+            cleanPath === '/products' ||
+            cleanPath === '/product' ||
+            (cleanPath.startsWith('/products/') && !/\.\w+$/.test(cleanPath)) ||
+            (cleanPath.startsWith('/product/') && !/\.\w+$/.test(cleanPath)) ||
+            cleanPath === '/materials' ||
+            cleanPath === '/material' ||
+            (cleanPath.startsWith('/materials/') && !/\.\w+$/.test(cleanPath)) ||
+            (cleanPath.startsWith('/material/') && !/\.\w+$/.test(cleanPath))
           ) {
-            req.url = '/product-materials.html';
-          } else if (req.url && (req.url === '/contact' || req.url === '/contact/')) {
-            req.url = '/contact.html';
+            req.url = '/product-materials.html' + qs;
+          } else if (cleanPath === '/contact') {
+            req.url = '/contact.html' + qs;
+          } else if (cleanPath === '/certificate' || cleanPath === '/certificates') {
+            req.url = '/certificate.html' + qs;
+          } else if (cleanPath === '/get-quote' || cleanPath === '/rfq') {
+            req.url = '/get-quote.html' + qs;
+          } else if (cleanPath === '/about') {
+            req.url = '/about.html' + qs;
           } else if (
-            req.url &&
-            (req.url === '/certificate' ||
-              req.url === '/certificate/' ||
-              req.url === '/certificates' ||
-              req.url === '/certificates/' ||
-              req.url.startsWith('/certificate?') ||
-              req.url.startsWith('/certificates?'))
+            cleanPath === '/dimensions' ||
+            (cleanPath.startsWith('/dimensions/') && !/\.\w+$/.test(cleanPath))
           ) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/certificate.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
-          } else if (
-            req.url &&
-            (req.url === '/get-quote' ||
-              req.url === '/get-quote/' ||
-              req.url === '/rfq' ||
-              req.url === '/rfq/' ||
-              req.url.startsWith('/get-quote?') ||
-              req.url.startsWith('/rfq?'))
-          ) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/get-quote.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
-          } else if (req.url && (req.url === '/about' || req.url === '/about/' || req.url.startsWith('/about?'))) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/about.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
-          } else if (
-            req.url &&
-            (req.url === '/dimensions' ||
-              req.url === '/dimensions/' ||
-              req.url.startsWith('/dimensions?') ||
-              (req.url.startsWith('/dimensions/') && !/\.\w+$/.test(req.url.split('?')[0])))
-          ) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/dimensions.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
+            req.url = '/dimensions.html' + qs;
           }
           next();
         });
       },
       configurePreviewServer(server) {
         server.middlewares.use((req, res, next) => {
+          const rawUrl = req.url || '';
+          const cleanPath = rawUrl.split('?')[0].replace(/\/+$/, '') || '/';
+          const queryIndex = rawUrl.indexOf('?');
+          const qs = queryIndex !== -1 ? rawUrl.slice(queryIndex) : '';
+
           if (
-            req.url &&
-            (req.url.startsWith('/products/') ||
-              req.url === '/products' ||
-              req.url.startsWith('/materials/') ||
-              req.url === '/materials')
+            cleanPath === '/products' ||
+            cleanPath === '/product' ||
+            (cleanPath.startsWith('/products/') && !/\.\w+$/.test(cleanPath)) ||
+            (cleanPath.startsWith('/product/') && !/\.\w+$/.test(cleanPath)) ||
+            cleanPath === '/materials' ||
+            cleanPath === '/material' ||
+            (cleanPath.startsWith('/materials/') && !/\.\w+$/.test(cleanPath)) ||
+            (cleanPath.startsWith('/material/') && !/\.\w+$/.test(cleanPath))
           ) {
-            req.url = '/product-materials.html';
-          } else if (req.url && (req.url === '/contact' || req.url === '/contact/')) {
-            req.url = '/contact.html';
+            req.url = '/product-materials.html' + qs;
+          } else if (cleanPath === '/contact') {
+            req.url = '/contact.html' + qs;
+          } else if (cleanPath === '/certificate' || cleanPath === '/certificates') {
+            req.url = '/certificate.html' + qs;
+          } else if (cleanPath === '/get-quote' || cleanPath === '/rfq') {
+            req.url = '/get-quote.html' + qs;
+          } else if (cleanPath === '/about') {
+            req.url = '/about.html' + qs;
           } else if (
-            req.url &&
-            (req.url === '/certificate' ||
-              req.url === '/certificate/' ||
-              req.url === '/certificates' ||
-              req.url === '/certificates/' ||
-              req.url.startsWith('/certificate?') ||
-              req.url.startsWith('/certificates?'))
+            cleanPath === '/dimensions' ||
+            (cleanPath.startsWith('/dimensions/') && !/\.\w+$/.test(cleanPath))
           ) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/certificate.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
-          } else if (
-            req.url &&
-            (req.url === '/get-quote' ||
-              req.url === '/get-quote/' ||
-              req.url === '/rfq' ||
-              req.url === '/rfq/' ||
-              req.url.startsWith('/get-quote?') ||
-              req.url.startsWith('/rfq?'))
-          ) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/get-quote.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
-          } else if (req.url && (req.url === '/about' || req.url === '/about/' || req.url.startsWith('/about?'))) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/about.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
-          } else if (
-            req.url &&
-            (req.url === '/dimensions' ||
-              req.url === '/dimensions/' ||
-              req.url.startsWith('/dimensions?') ||
-              (req.url.startsWith('/dimensions/') && !/\.\w+$/.test(req.url.split('?')[0])))
-          ) {
-            const queryIndex = req.url.indexOf('?');
-            req.url = '/dimensions.html' + (queryIndex !== -1 ? req.url.slice(queryIndex) : '');
+            req.url = '/dimensions.html' + qs;
           }
           next();
         });
@@ -148,6 +132,7 @@ export default defineConfig({
         getQuote: resolve(__dirname, 'get-quote.html'),
         certificate: resolve(__dirname, 'certificate.html'),
         dimensions: resolve(__dirname, 'dimensions.html'),
+        notFound: resolve(__dirname, '404.html'),
       },
     },
   },

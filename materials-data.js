@@ -144,8 +144,8 @@ export const MATERIALS_MASTER_DATA = [
     eyebrow: 'SEVERE CHEMICAL, CHLORIDE & OXIDATION RESISTANT SUPERALLOYS',
     heroTag: 'HASTELLOY C276 / C22 / ALLOY 20 SEVERE SERVICE',
     tagline: 'Extreme-service metallurgy combining molybdenum, tungsten, and chromium for aggressive wet chlorine, sulfuric acid, and flue gas desulfurization systems.',
-    heroImage: '/assets/Product Images/Flanges/hastelloy.png',
-    cardImage: '/assets/Product Images/Flanges/hastelloy.png',
+    heroImage: '/assets/Product Images/Flanges/hastelloy.jpg',
+    cardImage: '/assets/Product Images/Flanges/hastelloy.jpg',
     shortDescription: 'Specialty nickel-molybdenum-chromium alloys (Hastelloy, Alloy 20) providing extreme defense against mineral acids and localized pitting.',
     description: 'High Alloy Steels and specialty nickel-chromium-molybdenum superalloys are tailored for extreme industrial environments where standard stainless and alloy steels fail prematurely. Apollo supplies precision-forged components in Hastelloy C276, Hastelloy C22, Alloy 20, and Nitronic alloys designed for flue-gas scrubbers, chemical reactors, and acid leaching plants.',
     overview: {

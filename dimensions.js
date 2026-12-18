@@ -44,11 +44,41 @@ function initDimensionsCatalogue() {
   }
 
   function updateSeoAndActions(cat) {
-    document.title = `${cat.title} | Apollo Forge & Fitting`;
+    const fullTitle = `${cat.title} | Apollo Forge & Fitting`;
+    document.title = fullTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', cat.description);
     }
+
+    const origin =
+      typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null'
+        ? window.location.origin
+        : 'https://apolloforge.in';
+    const canonicalUrl = `${origin}/dimensions/${cat.slug}`;
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalUrl);
+
+    const ogMap = {
+      'og:title': fullTitle,
+      'og:description': cat.description,
+      'og:url': canonicalUrl,
+    };
+    Object.entries(ogMap).forEach(([prop, val]) => {
+      let tag = document.querySelector(`meta[property="${prop}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('property', prop);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', val);
+    });
 
     const ctaQuoteLink = document.getElementById('dimCtaQuoteLink');
     if (ctaQuoteLink) {
